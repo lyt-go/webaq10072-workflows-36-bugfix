@@ -44,6 +44,13 @@ function complete(result: ReceiptCheck['result']) {
       <h3>{{ receipt.materialTitle }} · 第 {{ receipt.revision }} 版</h3>
       <p class="handover-body">{{ receipt.body }}</p>
       <time :datetime="receipt.receivedAt">{{ new Date(receipt.receivedAt).toLocaleString() }}</time>
+      <section v-if="receipt.notice" aria-label="回执中的纸本通知">
+        <h4>{{ receipt.notice.title }} · 第 {{ receipt.notice.revision }} 版</h4>
+        <p class="handover-body">{{ receipt.notice.body }}</p>
+        <p :class="other && other.body === receipt.notice.body ? 'pass-tag' : 'fail-tag'">
+          {{ other && other.body === receipt.notice.body ? '与实际公开清单正文一致' : '实际公开清单中已无此正文' }}
+        </p>
+      </section>
       <label v-if="catalog.length">选择参照材料 <select v-model.number="selection"><option v-for="(item, index) in catalog" :key="index" :value="index">{{ item.title }} · 第 {{ item.version }} 版</option></select></label>
       <p v-if="other" class="handover-body">{{ other.body }}</p>
       <p v-else>当前没有可对照的已核发材料</p>

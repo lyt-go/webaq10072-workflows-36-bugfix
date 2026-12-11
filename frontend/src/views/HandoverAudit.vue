@@ -10,6 +10,7 @@ const labels = computed(() => new Map([
   ...ledger.value.checks.map(r => [r.id, r.title] as const),
   ...ledger.value.materials.map(r => [r.id, r.title] as const),
   ...ledger.value.handovers.map(r => [r.id, ledger.value.materials.find(m => m.id === r.materialId)?.title ?? '归档材料'] as const),
+  ...ledger.value.deliveries.map(r => [r.id, `公开清单下载 · ${r.kind}`] as const),
 ]))
 </script>
 
